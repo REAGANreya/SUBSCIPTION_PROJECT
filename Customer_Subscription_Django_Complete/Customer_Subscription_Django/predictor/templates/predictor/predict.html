@@ -1,0 +1,5 @@
+{% extends 'predictor/base.html' %}{% block title %}New prediction | SubscriptIQ{% endblock %}{% block heading %}New prediction{% endblock %}
+{% block content %}<div class="page-intro"><p>Enter the customer's details below. The trained model will estimate the likelihood of subscription.</p></div>
+<form method="post" class="panel form-panel">{% csrf_token %}<div class="form-title"><div><div class="eyebrow">CUSTOMER PROFILE</div><h3>Customer information</h3></div><span class="required-note">All fields required</span></div>
+<div class="form-grid">{% for key,label,typ,minv,maxv,example in fields %}<label class="field"><span>{{ label }}</span><input name="{{ key }}" type="{{ typ }}" min="{{ minv }}" max="{{ maxv }}" step="any" placeholder="{{ example }}" required></label>{% endfor %}</div>
+<div class="form-hint">Income is entered in Uganda Shillings (UGX). Engagement score must be between 1 and 10.</div><div class="form-actions"><a class="btn secondary" href="{% url 'dashboard' %}">Cancel</a><button class="btn primary" type="submit">Run prediction <span>→</span></button></div></form>{% endblock %}

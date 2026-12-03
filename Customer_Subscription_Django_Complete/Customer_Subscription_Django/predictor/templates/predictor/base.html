@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SubscriptIQ{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">S</span><span>Subscript<span class="accent">IQ</span><small> CUSTOMER INTELLIGENCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">▦ <span>Overview</span></a>
+      <a href="{% url 'predict' %}" class="{% if request.resolver_match.url_name == 'predict' %}active{% endif %}">✳ <span>New prediction</span></a>
+      <a href="{% url 'analytics' %}" class="{% if request.resolver_match.url_name == 'analytics' %}active{% endif %}">▥ <span>Analytics</span></a>
+      <a href="{% url 'history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">◷ <span>Prediction history</span></a>
+    </nav>
+    <div class="nav-label lower">PROJECT</div>
+    <nav><a href="{% url 'about' %}">ⓘ <span>About the model</span></a><a href="/admin/">⚙ <span>Administration</span></a></nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Model workspace <small>LOCAL DEPLOYMENT</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CUSTOMER SUBSCRIPTION</span><h1>{% block heading %}Overview{% endblock %}</h1></div><div class="top-right"><span class="live-dot"></span> Model ready <span class="avatar">CR</span></div></header>
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+    <footer>SubscriptIQ <span>•</span> Customer Subscription Prediction <span class="footer-right">Powered by Logistic Regression</span></footer>
+  </main>
+</div>
+</body></html>
